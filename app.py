@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
 from pathlib import Path
-app = Flask(__name__)
+app = Flask(__name__, template_folder='.')
 DB = Path(__file__).with_name('sugestoes.db')
 with sqlite3.connect(DB) as db:
     db.execute('CREATE TABLE IF NOT EXISTS sugestoes (id INTEGER PRIMARY KEY, nome TEXT, titulo TEXT, categoria TEXT, artista TEXT, comentario TEXT)')
